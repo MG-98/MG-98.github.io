@@ -14,7 +14,7 @@
 const CODE_SAMPLES = [
   { title: "LLM serving with CI/CD and containers", category: "Systems & engineering", where: "Personal project",
     objective: "Practise production ML engineering end to end: continuous integration, containerized training and LLM serving.",
-    outcome: "A Dockerized /chat API serving smollm2:135m through Ollama and gunicorn; every push is linted and tested by GitHub Actions.",
+    outcome: "A Dockerized /chat API serving smollm2:135m through Ollama and gunicorn; every change to the training code is linted and tested by GitHub Actions.",
     figure: { draw: "pipeline" }, tags: ["Docker", "Flask", "Ollama", "CI/CD"],
     repo: "AI-ML-Engineering-Practice---CI-CD-Containerization-LLM-Serving" },
   { title: "Traffica: cooperative traffic control", category: "AI & deep learning", year: "2021", where: "Team project",
