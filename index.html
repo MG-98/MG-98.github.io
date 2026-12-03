@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mahmoud Sanad — ML Research</title>
-  <meta name="description" content="Mahmoud Sanad, machine learning researcher: research, projects and experience.">
+  <meta name="description" content="Mahmoud Sanad, machine learning researcher: projects, code samples and experience.">
   <meta property="og:title" content="Mahmoud Sanad — ML Research">
-  <meta property="og:description" content="Machine learning research and projects: confidence estimation, on-device speech models, efficient vision-language models.">
+  <meta property="og:description" content="Machine learning projects and code samples: confidence estimation for runtime prediction, on-device spoken language identification, edge AI and domain adaptation.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%2309090f'/><circle cx='12' cy='14' r='6' fill='none' stroke='%239d8cff' stroke-width='2.5'/><circle cx='21' cy='19' r='4' fill='%233fd8c4'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,14 +19,14 @@
   </script>
 </head>
 <body>
-  <a class="skip" href="#research">Skip to research</a>
+  <a class="skip" href="#projects">Skip to projects</a>
   <div class="progress" aria-hidden="true"></div>
 
   <header class="nav">
     <a class="brand" href="#top"><span class="dot"></span>Mahmoud Sanad</a>
     <nav aria-label="Sections">
-      <a href="#research">Research</a>
       <a href="#projects">Projects</a>
+      <a href="#code">Code samples</a>
       <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
     </nav>
@@ -40,7 +40,7 @@
     <section class="intro">
       <div>
         <h1>Mahmoud <em>Sanad</em></h1>
-        <p class="lead">Machine learning researcher in Karlsruhe, Germany. M.Sc. in Artificial Intelligence (FAU), most recently a research assistant at KIT.</p>
+        <p class="lead">Machine learning researcher with a master's in Artificial Intelligence.</p>
       </div>
       <div class="actions">
         <a class="btn" href="https://github.com/MG-98">GitHub ↗</a>
@@ -48,13 +48,12 @@
       </div>
     </section>
 
-    <!-- RESEARCH: each study is figure -> objective -> result -->
-    <section id="research" class="section reveal">
+    <!-- PROJECTS: each is figure -> objective -> approach -> result -->
+    <section id="projects" class="section reveal">
       <header class="section-head">
         <p class="num">01</p>
         <div>
-          <h2>Research</h2>
-          <p>My research at KIT and my master's thesis.</p>
+          <h2>Projects</h2>
         </div>
       </header>
 
@@ -66,19 +65,27 @@
         </figure>
         <div class="study-body">
           <ul class="tags"><li class="hl">Preprint · 2026</li><li>KIT × Huawei</li><li>2025 – 2026</li></ul>
-          <h3>XAI-driven confidence estimation for OOD-resilient runtime prediction</h3>
+          <h3>LEX: XAI-driven confidence estimation for OOD-resilient runtime prediction</h3>
           <div class="study-cols">
             <div class="card-sec">
               <p class="lbl">Objective</p>
-              <p>ML-based resource managers act on runtime predictions that become unreliable on workloads the model has never seen. The goal: estimate, for every single input, how reliable the prediction is. The method clusters a forecaster's latent embeddings with Gaussian mixture models to give each input a confidence estimate and an error bound.</p>
+              <p>When can ML predictions be trusted to drive decisions? ML-based resource managers act on runtime predictions that become unreliable on out-of-distribution (OOD) workloads. The goal: know, for every single input, how far the prediction can be trusted.</p>
+            </div>
+            <div class="card-sec">
+              <p class="lbl">Approach</p>
+              <ul class="steps">
+                <li><b>LEX.</b> I developed LEX (Lightweight Runtime EXplainability), a post-hoc confidence estimation framework. It clusters a model's latent embeddings and fits Gaussian mixture models (GMMs) to produce input-specific confidence estimates and prediction error bounds, without retraining the model.</li>
+                <li><b>Evaluation.</b> Evaluated LEX on an LSTM-based performance forecaster across 34 unseen applications (SPEC2006, PARSEC).</li>
+                <li><b>Integration.</b> Integrated LEX's confidence estimates into a state-of-the-art resource management policy on real hardware.</li>
+              </ul>
             </div>
             <div class="card-sec result">
               <p class="lbl">Result</p>
-              <p class="result-line">The error bounds contained the true value in <b>94%</b> of cases across 34 unseen applications, and adding them to a state-of-the-art resource manager cut thermal violations by <b>around 60%</b> at baseline performance.</p>
+              <p class="result-line">LEX's error bounds contained the true value in <b>94%</b> of cases across 34 unseen applications, and integrating them into a state-of-the-art resource manager cut thermal violations by <b>around 60%</b> while maintaining baseline performance.</p>
             </div>
           </div>
           <p class="cite"><b>M. Sanad</b>, M. B. Sikal, O. Abboud, H. Khdr, J. Henkel. “XAI-Driven Confidence Estimation for OOD-Resilient Runtime Prediction.” arXiv:2611.13199, 2026. Full version under review at IEEE Transactions on Computers (TC).</p>
-          <p class="code-note"><b>Code for the resource management (RM) technique:</b> SmartBoost-HW, an ML-based DVFS policy re-implemented on real hardware with the GMM confidence margins integrated, in a fork of the <a href="https://github.com/Chair-for-Embedded-Systems/ARDiS">ARDiS</a> framework.</p>
+          <p class="code-note"><b>Code for the resource management (RM) technique:</b> SmartBoost-HW, an ML-based DVFS policy re-implemented on real hardware with LEX confidence margins integrated, in a fork of the <a href="https://github.com/Chair-for-Embedded-Systems/ARDiS">ARDiS</a> framework.</p>
           <div class="actions">
             <a class="btn primary" href="https://arxiv.org/abs/2611.13199">Read on arXiv ↗</a>
             <a class="btn" href="https://github.com/MG-98/ARDiS/tree/main/SmartBoost-HW">RM technique code ↗</a>
@@ -98,7 +105,7 @@
           <figcaption><em>Illustration</em> · speech in, language out, on the hearing aid itself</figcaption>
         </figure>
         <div class="study-body">
-          <ul class="tags"><li class="hl">Master's thesis · 2024</li><li>FAU × WS Audiology</li><li>Feb – Aug 2024</li><li>Code not public</li></ul>
+          <ul class="tags"><li class="hl">Master's thesis · 2024</li><li>FAU × WS Audiology</li><li>Feb – Aug 2024</li></ul>
           <h3>Spoken language identification for hearing aids</h3>
           <div class="study-cols">
             <div class="card-sec">
@@ -121,16 +128,83 @@
           </div>
         </div>
       </article>
+
+      <article class="study">
+        <figure class="study-fig drawn">
+          <svg data-draw="edge" viewBox="0 30 320 170" role="img" aria-label="Diagram: sensors on a plant send data to the Siemens edge device, which runs the model and switches a water pump; the device sends sensor data to the cloud, which returns trained parameters."></svg>
+          <figcaption><em>Diagram</em> · the smart-irrigation pipeline on the edge device</figcaption>
+        </figure>
+        <div class="study-body">
+          <ul class="tags"><li class="hl">Team project · 2022 – 23</li><li>FAU × Siemens</li></ul>
+          <h3>GatewAI: machine learning on a Siemens edge device</h3>
+          <div class="study-cols">
+            <div class="card-sec">
+              <p class="lbl">Objective</p>
+              <p>Siemens edge devices collect sensor data in the field. The goal was to show that machine learning can run on the device itself: write ML apps for it and build working demonstrators around them.</p>
+            </div>
+            <div class="card-sec">
+              <p class="lbl">Approach</p>
+              <ul class="steps">
+                <li><b>Onboarding.</b> Learned the device's toolchain for compiling, flashing and monitoring apps, and documented it for the team.</li>
+                <li><b>ML apps in C++.</b> We implemented classical machine learning algorithms in C++ to run inside the device and make decisions on the spot, for example linear regression that decides when to water the plants in the smart-irrigation system.</li>
+                <li><b>Pipeline.</b> Sensors feed the device, which decides locally; the data also goes to the cloud, which trains the model and sends the parameters back.</li>
+                <li><b>Demonstrator.</b> A smart-irrigation system: soil-moisture, temperature and light sensors feed the device, which drives a water pump through a relay.</li>
+              </ul>
+            </div>
+            <div class="card-sec result">
+              <p class="lbl">Outcome</p>
+              <p class="result-line">A smart-irrigation demonstrator: sensors feed a model on the device that switches the water pump, while the cloud retrains it and sends back the parameters.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="study">
+        <figure class="study-fig drawn">
+          <svg data-draw="adda" viewBox="0 6 640 300" role="img" aria-label="Method diagram of adversarial discriminative domain adaptation: pre-training a source CNN on labelled source coils, adversarial adaptation of a target CNN against a domain discriminator, and testing on the new coil type."></svg>
+          <figcaption><em>Method diagram</em> · adversarial domain adaptation (ADDA) on coil images</figcaption>
+        </figure>
+        <div class="study-body">
+          <ul class="tags"><li class="hl">Applied AI project · 2023</li><li>FAU · FAPS</li></ul>
+          <h3>Domain adaptation for coil-winding quality control</h3>
+          <div class="study-cols">
+            <div class="card-sec">
+              <p class="lbl">Objective</p>
+              <p>A deep-learning inspection model for coil winding works on the coil type it was trained on, but every new product, material or machine changes the images, and labelling a new dataset each time is expensive. The goal: find out how well transfer learning bridges this shift, from a labelled source coil type to a new target coil type.</p>
+            </div>
+            <div class="card-sec">
+              <p class="lbl">Approach</p>
+              <ul class="steps">
+                <li><b>The gap.</b> The source model scores 0.99 F1 on its own coils but only 0.48 on the new coil type.</li>
+                <li><b>ADDA.</b> A target encoder learns features that a domain discriminator cannot tell apart from the source features, so the source classifier can be reused.</li>
+                <li><b>Fine-tuning.</b> Retraining with some layers frozen, from two starting points: the source model and an ImageNet-pretrained ResNet-50.</li>
+                <li><b>Tuning.</b> Optuna searched learning rates, optimizers, the number of unfrozen layers and weight decay for each method.</li>
+              </ul>
+            </div>
+            <div class="card-sec result">
+              <p class="lbl">Result</p>
+              <p class="result-line">The source model reaches <b>0.99</b> F1 on in-domain data but drops to <b>0.48</b> on the target data (a new coil type); fine-tuning a ResNet-50 worked best, bringing it back up to <b>0.90</b>.</p>
+              <div class="bars">
+                <div class="bar ref"><span class="name">Source model · in-domain data</span><span class="track"><span class="fill" style="width:99.0%"></span></span><span class="val">0.99</span></div>
+                <div class="bar bad"><span class="name">No adaptation · target data</span><span class="track"><span class="fill" style="width:47.9%"></span></span><span class="val">0.48</span></div>
+                <div class="bar"><span class="name">ADDA</span><span class="track"><span class="fill" style="width:80.7%"></span></span><span class="val">0.81</span></div>
+                <div class="bar"><span class="name">Fine-tuned source model</span><span class="track"><span class="fill" style="width:85.6%"></span></span><span class="val">0.86</span></div>
+                <div class="bar best"><span class="name">Fine-tuned ResNet-50</span><span class="track"><span class="fill" style="width:90.5%"></span></span><span class="val">0.90</span></div>
+              </div>
+              <p class="bars-note">F1 score on the test set. First bar: in-domain data; the rest: target data (new coil type)</p>
+            </div>
+          </div>
+        </div>
+      </article>
       </div>
     </section>
 
-    <!-- PROJECTS -->
-    <section id="projects" class="section reveal">
+    <!-- CODE SAMPLES: cards built from projects.js -->
+    <section id="code" class="section reveal">
       <header class="section-head">
         <p class="num">02</p>
         <div>
-          <h2>Projects</h2>
-          <p>Research projects from my master's, some with industry partners so the code isn't public, followed by projects from my GitHub.</p>
+          <h2>Code samples</h2>
         </div>
       </header>
       <div id="filters" class="filters" role="group" aria-label="Filter projects"></div>
@@ -144,14 +218,13 @@
         <p class="num">03</p>
         <div>
           <h2>Experience &amp; education</h2>
-          <p>From communication engineering in Egypt to ML research in Germany.</p>
         </div>
       </header>
       <div class="cols">
         <div>
           <h4 class="col-title">Research &amp; work</h4>
           <ol class="timeline">
-            <li><time>Aug 2025 – Nov 2026</time><h5>Research Assistant</h5><p>Karlsruhe Institute of Technology, with Huawei. Confidence estimation for ML-based resource management.</p></li>
+            <li><time>Aug 2025 – Nov 2026</time><h5>Research Assistant</h5><p>Karlsruhe Institute of Technology, with Huawei. Developed LEX, a post-hoc confidence estimation framework for ML-based resource management.</p></li>
             <li><time>Feb – Aug 2024</time><h5>Master's Thesis</h5><p>FAU, with WS Audiology. Compact spoken language identification for hearing aids.</p></li>
             <li><time>Nov 2023 – Jan 2024</time><h5>Research Intern</h5><p>WS Audiology, R&amp;D Signal Processing. Language clustering with multilingual speech representations.</p></li>
             <li><time>Nov 2022 – Oct 2023</time><h5>Student Research Assistant</h5><p>FAU. Optimization algorithms for industrial problems; data analysis with PostgreSQL.</p></li>
@@ -188,16 +261,6 @@
     </section>
   </main>
 
-  <footer class="footer reveal">
-    <h2>Want to talk <em>machine learning?</em></h2>
-    <p>I'm always happy to hear about research, projects and opportunities.</p>
-    <div class="actions">
-      <a class="btn primary" href="https://github.com/MG-98">GitHub ↗</a>
-      <a class="btn" href="https://arxiv.org/abs/2611.13199">arXiv ↗</a>
-      <!-- Add LinkedIn, email and CV download here once confirmed -->
-    </div>
-    <p class="small">© 2026 Mahmoud Sanad · Karlsruhe, Germany</p>
-  </footer>
 
   <script src="projects.js"></script>
   <script src="main.js"></script>

@@ -1,4 +1,5 @@
-// Projects shown in the "Projects" section, in display order.
+// Code samples: GitHub projects shown in the "Code samples" section, in display order.
+// (The four main projects are written out in index.html.)
 // Each card is: figure -> objective -> result.
 //   title, category (becomes a filter), year, where, tags
 //   objective: what the project set out to do
@@ -10,34 +11,24 @@
 //   bars (optional): [[label, value 0-1, "ref"|"bad"|"best"], ...] small F1 chart under the result
 //   repo (optional): GitHub repo under MG-98 -> "View code"
 //   link (optional): any other URL, e.g. slides or a detail page
-const PROJECTS = [
-  { title: "Domain adaptation for coil-winding quality control", category: "Research projects", year: "2023", where: "FAU · FAPS (Applied AI project)",
-    objective: "An inspection model trained on one type of winding coil drops from 0.99 to 0.48 F1 on a new coil type. I compared domain adaptation methods, ADDA and fine-tuning, to close the gap.",
-    result: "Fine-tuning a ResNet-50 lifted F1 on the new coils from 0.48 to 0.90.",
-    bars: [["No adaptation", 0.4786, "bad"], ["ADDA", 0.8067], ["Fine-tuned ResNet-50", 0.9048, "best"]],
-    figure: { draw: "adda", vb: "0 6 640 300" },
-    tags: ["PyTorch", "Optuna", "ADDA", "ResNet-50"] },
-  { title: "GatewAI: machine learning on a Siemens edge device", category: "Research projects", year: "2022 – 23", where: "Team project · FAU MaD Lab, with Siemens",
-    objective: "Show that machine learning can run on a Siemens edge device: write ML apps for the device and build a demonstrator around them.",
-    outcome: "A smart-irrigation demonstrator: sensors feed a model on the device that switches the water pump, while the cloud retrains it and sends back the parameters.",
-    figure: { draw: "edge" }, tags: ["C++", "Python", "Edge AI", "IoT"] },
+const CODE_SAMPLES = [
   { title: "LLM serving with CI/CD and containers", category: "Systems & engineering", where: "Personal project",
     objective: "Practise production ML engineering end to end: continuous integration, containerized training and LLM serving.",
     outcome: "A Dockerized /chat API serving smollm2:135m through Ollama and gunicorn; every push is linted and tested by GitHub Actions.",
     figure: { draw: "pipeline" }, tags: ["Docker", "Flask", "Ollama", "CI/CD"],
     repo: "AI-ML-Engineering-Practice---CI-CD-Containerization-LLM-Serving" },
-  { title: "AES library", category: "Systems & engineering", year: "2021", where: "Team project",
-    objective: "Implement the AES standard with a clean object-oriented design, then make it faster.",
-    result: "Multiprocessing cut 1 MB of ECB-128 encryption and decryption from 432 s to 133 s (3.3× faster).",
-    figure: { draw: "aes" }, tags: ["Python", "Cryptography"], repo: "AES-library" },
   { title: "Traffica: cooperative traffic control", category: "AI & deep learning", year: "2021", where: "Team project",
     objective: "Ease traffic congestion by making adaptive traffic lights and connected autonomous vehicles cooperate.",
     outcome: "Agents simulated on a SUMO intersection model, in three versions.",
     figure: { draw: "intersection" }, tags: ["Python", "SUMO", "Multi-agent"], repo: "Traffica" },
-];
-
-// Not shown on the site for now. Move an entry into PROJECTS above to show it again.
-const MORE_PROJECTS = [
+  { title: "AES library", category: "Systems & engineering", year: "2021", where: "Team project",
+    objective: "Implement the AES standard with a clean object-oriented design, then make it faster.",
+    result: "Multiprocessing cut 1 MB of ECB-128 encryption and decryption from 432 s to 133 s (3.3× faster).",
+    figure: { draw: "aes" }, tags: ["Python", "Cryptography"], repo: "AES-library" },
+  { title: "Pac-Man search and multi-agent AI", category: "AI & deep learning", year: "2021", where: "Team project · UC Berkeley Pac-Man",
+    objective: "Implement search and adversarial agents (minimax, alpha-beta pruning, expectimax) for Pac-Man.",
+    result: "With an improved evaluation function, the expectimax agent won every game, averaging a score above 1,000.",
+    figure: { draw: "maze" }, tags: ["Search", "Expectimax", "Python"], repo: "The-Pac-Man-Projects" },
   { title: "Dog breed classifier", category: "AI & deep learning", year: "2021", where: "Udacity Deep Learning Nanodegree",
     objective: "Estimate a dog's breed from a user-supplied photo.",
     result: "76% test accuracy with transfer learning, against 12% for a CNN trained from scratch (836 test images).",
@@ -55,32 +46,32 @@ const MORE_PROJECTS = [
     result: "79.6% test accuracy for comment sentiment (logistic regression on TF-IDF features).",
     figure: { img: "assets/projects/youtube-positivity.png", fit: "contain" }, tags: ["YouTube API", "NLP", "Analytics"],
     repo: "-Sentiment-analysis-for-Youtube-comments" },
-  { title: "Bike-sharing demand from scratch", category: "AI & deep learning", year: "2021", where: "Udacity Deep Learning Nanodegree",
-    objective: "Predict bike-sharing ridership with a neural network written from scratch in NumPy.",
-    result: "Validation loss down from 1.41 to 0.147; the predictions follow the real ridership (shown).",
-    figure: { img: "assets/projects/bike-sharing.png", fit: "contain" }, tags: ["NumPy", "Regression"], repo: "Predicting-Bike-Sharing-Data-" },
-  { title: "Face generation with GANs", category: "AI & deep learning", year: "2021", where: "Udacity Deep Learning Nanodegree",
-    objective: "Generate new, realistic faces with a deep convolutional GAN.",
-    result: "Faces generated after 9 epochs of training (shown above).",
-    figure: { img: "assets/projects/face-generation.png", fit: "cover" }, tags: ["DCGAN", "PyTorch"], repo: "face-generation" },
   { title: "Video description with image captioning", category: "AI & deep learning", year: "2021", where: "Computer vision course",
     objective: "Describe a whole video for blind users by extending an image-captioning model trained on COCO.",
     outcome: "A narrated video: the sample was split into 23 scenes, each captioned and read aloud with text-to-speech.",
     figure: { img: "assets/projects/video-captioning.jpg", fit: "cover" }, tags: ["CNN + RNN", "COCO", "Computer vision"],
     repo: "image-captioning-for-vedio-discreption" },
+  { title: "Face generation with GANs", category: "AI & deep learning", year: "2021", where: "Udacity Deep Learning Nanodegree",
+    objective: "Generate new, realistic faces with a deep convolutional GAN.",
+    result: "Faces generated after 9 epochs of training (shown above).",
+    figure: { img: "assets/projects/face-generation.png", fit: "cover" }, tags: ["DCGAN", "PyTorch"], repo: "face-generation" },
   { title: "TV script generation", category: "NLP & data", year: "2021", where: "Udacity Deep Learning Nanodegree",
     objective: "Write new Seinfeld scenes with an RNN trained on nine seasons of scripts.",
     result: "Training loss 3.37 after 10 epochs; an excerpt of the generated script is shown.",
     figure: { script: "george: i'm a very nice person, and i don't even think so.\njerry: i don't know.\nkramer: (to jerry) you know, i don't have a little nervous.\njerry: what?\ngeorge: i don't even want to know how much i want." },
     tags: ["RNN", "PyTorch"], repo: "Tv-script-generation" },
+  { title: "Bike-sharing demand from scratch", category: "AI & deep learning", year: "2021", where: "Udacity Deep Learning Nanodegree",
+    objective: "Predict bike-sharing ridership with a neural network written from scratch in NumPy.",
+    result: "Validation loss down from 1.41 to 0.147; the predictions follow the real ridership (shown).",
+    figure: { img: "assets/projects/bike-sharing.png", fit: "contain" }, tags: ["NumPy", "Regression"], repo: "Predicting-Bike-Sharing-Data-" },
   { title: "League of Legends analytics with PySpark", category: "NLP & data", year: "2021", where: "Big data project",
     objective: "Run a full big-data analytics project on League of Legends patch 10.9 match data.",
     outcome: "Champion win, pick and ban rates, champion and item synergies, item suggestions, and proposed new game features.",
     figure: { img: "assets/projects/lol-winrate.png", fit: "contain" }, tags: ["PySpark", "Big data"], repo: "LOL-pyspark" },
-  { title: "Pac-Man search and multi-agent AI", category: "AI & deep learning", year: "2021", where: "Team project · UC Berkeley Pac-Man",
-    objective: "Implement search and adversarial agents (minimax, alpha-beta pruning, expectimax) for Pac-Man.",
-    result: "With an improved evaluation function, the expectimax agent won every game, averaging a score above 1,000.",
-    figure: { draw: "maze" }, tags: ["Search", "Expectimax", "Python"], repo: "The-Pac-Man-Projects" },
+];
+
+// Not shown on the site for now (no measured result). Move an entry into CODE_SAMPLES above to show it.
+const MORE_SAMPLES = [
   { title: "Parallel k-means and merge sort", category: "Systems & engineering", year: "2021", where: "Parallel programming course",
     objective: "Speed up k-means clustering and merge sort on shared-memory machines.",
     outcome: "Parallel C implementations with OpenMP, with test cases.",

@@ -230,15 +230,37 @@ function figureFor(p) {
   return fig;
 }
 
-/* ---------- Projects ---------- */
+/* ---------- Main projects: draw diagrams into <svg data-draw="name"> ---------- */
+$$("svg[data-draw]").forEach(svg => {
+  const d = DRAW[svg.dataset.draw];
+  if (d) { svg.setAttribute("font-family", "Inter, sans-serif"); svg.innerHTML = d(); }
+});
+
+/* ---------- Main projects: compact card that expands to the full write-up ---------- */
+$$(".study").forEach(card => {
+  const body = $(".study-body", card);
+  let row = $(":scope > .actions", body);
+  if (!row) { row = el("div", "actions"); body.append(row); }
+  const b = el("button", "btn more-btn", "Read more ↓");
+  b.setAttribute("aria-expanded", "false");
+  row.prepend(b);
+  b.addEventListener("click", () => {
+    const open = card.classList.toggle("open");
+    b.setAttribute("aria-expanded", open);
+    b.textContent = open ? "Show less ↑" : "Read more ↓";
+    card.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+  });
+});
+
+/* ---------- Code samples ---------- */
 const LIMIT = 9;
 let expanded = false;
 function renderProjects(filter) {
-  const all = PROJECTS.filter(p => filter === "All" || p.category === filter);
+  const all = CODE_SAMPLES.filter(p => filter === "All" || p.category === filter);
   const list = expanded ? all : all.slice(0, LIMIT);
   const more = $("#more");
   more.hidden = all.length <= LIMIT;
-  more.textContent = expanded ? "Show fewer" : `Show all ${all.length} projects`;
+  more.textContent = expanded ? "Show fewer" : `Show all ${all.length} code samples`;
   more.onclick = () => { expanded = !expanded; renderProjects(filter); };
   $("#cards").replaceChildren(...list.map((p, i) => {
     const href = p.repo ? "https://github.com/MG-98/" + p.repo : p.link;
@@ -268,7 +290,7 @@ function renderProjects(filter) {
     tags.append(...p.tags.map(t => el("li", "", t)));
     const foot = el("div", "card-foot");
     foot.append(el("span", "", p.where || ""),
-      el("span", href ? "go" : "lock", p.repo ? "View code ↗" : href ? "Open ↗" : "Code not public"));
+      href ? el("span", "go", p.repo ? "View code ↗" : "Open ↗") : "");
     body.append(top, el("h3", "", p.title), obj, res, tags, foot);
     card.append(figureFor(p), body);
 
@@ -280,7 +302,7 @@ function renderProjects(filter) {
     return card;
   }));
 }
-const cats = ["All", ...new Set(PROJECTS.map(p => p.category))];
+const cats = ["All", ...new Set(CODE_SAMPLES.map(p => p.category))];
 cats.forEach((name, i) => {
   const b = el("button", "chip-btn", name);
   b.setAttribute("aria-pressed", i === 0);
