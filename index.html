@@ -26,9 +26,8 @@
     <a class="brand" href="#top"><span class="dot"></span>Mahmoud Sanad</a>
     <nav aria-label="Sections">
       <a href="#projects">Projects</a>
-      <a href="#code">Code samples</a>
+      <a href="#code">Code &amp; skills</a>
       <a href="#experience">Experience</a>
-      <a href="#skills">Skills</a>
     </nav>
     <button id="theme" class="icon-btn" aria-label="Toggle light and dark theme">
       <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 3.8a8.2 8.2 0 1 0 0 16.4z"/><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
@@ -199,15 +198,23 @@
       </div>
     </section>
 
-    <!-- CODE SAMPLES: cards built from projects.js -->
+    <!-- CODE SAMPLES & SKILLS: filters and cards built from projects.js -->
     <section id="code" class="section reveal">
       <header class="section-head">
         <p class="num">02</p>
         <div>
-          <h2>Code samples</h2>
+          <h2>Code samples &amp; skills</h2>
+          <p>Pick an area or a skill to see the code that shows it. Greyed-out skills come from research and work, without public code.</p>
         </div>
       </header>
-      <div id="filters" class="filters" role="group" aria-label="Filter projects"></div>
+      <div class="filter-panel">
+        <div class="filter-row">
+          <h4>Area</h4>
+          <div id="filters" class="filters" role="group" aria-label="Filter code samples by area"></div>
+        </div>
+        <div id="skill-filters" class="skill-groups" role="group" aria-label="Filter code samples by skill"></div>
+      </div>
+      <p id="filter-status" class="filter-status" aria-live="polite"></p>
       <div id="cards" class="cards"></div>
       <div class="more-wrap"><button id="more" class="btn ghost" hidden></button></div>
     </section>
@@ -243,20 +250,6 @@
             <li><time>Sep 2021 – Feb 2022</time><h5>Teaching Assistant</h5><p>Zewail City. Machine Learning and Information Security courses.</p></li>
           </ol>
         </div>
-      </div>
-    </section>
-
-    <!-- SKILLS -->
-    <section id="skills" class="section reveal">
-      <header class="section-head">
-        <p class="num">04</p>
-        <div><h2>Skills</h2></div>
-      </header>
-      <div class="skills">
-        <div><h4>Machine learning</h4><ul class="chips"><li>PyTorch</li><li>TensorFlow / Keras</li><li>scikit-learn</li><li>SpeechBrain</li><li>NumPy</li><li>pandas</li></ul></div>
-        <div><h4>MLOps</h4><ul class="chips"><li>ClearML</li><li>Optuna</li><li>Hydra</li><li>Docker</li><li>Kubernetes</li><li>GitHub Actions</li></ul></div>
-        <div><h4>Programming</h4><ul class="chips"><li>Python</li><li>C / C++</li><li>JavaScript</li><li>SQL</li><li>MATLAB</li></ul></div>
-        <div><h4>Languages</h4><ul class="chips"><li>English · business level</li><li>German · A2, improving</li></ul></div>
       </div>
     </section>
   </main>

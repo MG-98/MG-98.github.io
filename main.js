@@ -252,16 +252,23 @@ $$(".study").forEach(card => {
   });
 });
 
-/* ---------- Code samples ---------- */
+/* ---------- Code samples & skills: filter by area and by skill ---------- */
 const LIMIT = 9;
 let expanded = false;
-function renderProjects(filter) {
-  const all = CODE_SAMPLES.filter(p => filter === "All" || p.category === filter);
+const state = { area: "All", skill: null };
+const known = new Set(SKILL_GROUPS.flatMap(g => g.skills));
+CODE_SAMPLES.forEach(p => p.skills.forEach(k => known.has(k) || console.warn(`"${k}" (${p.title}) is not in SKILL_GROUPS`)));
+
+const inArea = (p, area) => area === "All" || p.areas.includes(area);
+const matches = p => inArea(p, state.area) && (!state.skill || p.skills.includes(state.skill));
+
+function renderProjects() {
+  const all = CODE_SAMPLES.filter(matches);
   const list = expanded ? all : all.slice(0, LIMIT);
   const more = $("#more");
   more.hidden = all.length <= LIMIT;
   more.textContent = expanded ? "Show fewer" : `Show all ${all.length} code samples`;
-  more.onclick = () => { expanded = !expanded; renderProjects(filter); };
+  more.onclick = () => { expanded = !expanded; renderProjects(); };
   $("#cards").replaceChildren(...list.map((p, i) => {
     const href = p.repo ? "https://github.com/MG-98/" + p.repo : p.link;
     const card = el(href ? "a" : "article", "card" + (p.wide ? " wide" : ""));
@@ -270,7 +277,7 @@ function renderProjects(filter) {
 
     const body = el("div", "card-body");
     const top = el("div", "card-top");
-    top.append(el("span", "card-cat", p.category), el("span", "card-year", p.year || ""));
+    top.append(el("span", "card-cat", p.areas.join(" · ")), el("span", "card-year", p.year || ""));
     const obj = el("div", "card-sec");
     obj.append(el("p", "lbl", "Objective"), el("p", "", p.objective));
     const res = el("div", "card-sec result" + (p.result ? "" : " outcome"));
@@ -286,8 +293,11 @@ function renderProjects(filter) {
       });
       res.append(chart, el("p", "bars-note", "F1 score on the test set"));
     }
+    // card labels; the selected skill is shown first and highlighted
+    const s = state.skill;
+    const labels = s ? [s, ...p.tags.filter(t => t !== s)] : p.tags;
     const tags = el("ul", "chips small");
-    tags.append(...p.tags.map(t => el("li", "", t)));
+    tags.append(...labels.map(t => el("li", t === s ? "hit" : "", t)));
     const foot = el("div", "card-foot");
     foot.append(el("span", "", p.where || ""),
       href ? el("span", "go", p.repo ? "View code ↗" : "Open ↗") : "");
@@ -302,17 +312,83 @@ function renderProjects(filter) {
     return card;
   }));
 }
-const cats = ["All", ...new Set(CODE_SAMPLES.map(p => p.category))];
-cats.forEach((name, i) => {
+
+// Area buttons
+const areas = ["All", ...new Set(CODE_SAMPLES.flatMap(p => p.areas))];
+areas.forEach(name => {
   const b = el("button", "chip-btn", name);
-  b.setAttribute("aria-pressed", i === 0);
-  b.addEventListener("click", () => {
-    $$("#filters button").forEach(x => x.setAttribute("aria-pressed", x === b));
-    renderProjects(name);
-  });
+  b.type = "button";
+  b.dataset.area = name;
+  b.addEventListener("click", () => { state.area = name; update(); });
   $("#filters").append(b);
 });
-renderProjects("All");
+
+// Skill buttons, grouped. Counts follow the selected area.
+SKILL_GROUPS.forEach(g => {
+  const box = el("div", "skill-group");
+  const ul = el("ul", "chips skill-chips");
+  g.skills.forEach(name => {
+    const li = el("li");
+    if (g.filter === false) { li.textContent = name; li.className = "plain"; }
+    else {
+      const b = el("button", "skill-btn");
+      b.type = "button";
+      b.dataset.skill = name;
+      b.append(el("span", "", name), el("span", "count"));
+      b.addEventListener("click", () => { state.skill = state.skill === name ? null : name; update(); });
+      li.append(b);
+    }
+    ul.append(li);
+  });
+  box.append(el("h4", "", g.group), ul);
+  $("#skill-filters").append(box);
+});
+
+function update(fromHash) {
+  expanded = false;
+  $$("#filters button").forEach(b => b.setAttribute("aria-pressed", b.dataset.area === state.area));
+  $$("#skill-filters .skill-btn").forEach(b => {
+    const name = b.dataset.skill;
+    const n = CODE_SAMPLES.filter(p => inArea(p, state.area) && p.skills.includes(name)).length;
+    const anywhere = CODE_SAMPLES.some(p => p.skills.includes(name));
+    b.setAttribute("aria-pressed", state.skill === name);
+    b.classList.toggle("none", !anywhere);
+    b.disabled = n === 0 && state.skill !== name;
+    b.title = !anywhere ? "Used in research and work; no public code sample"
+      : n === 0 ? "No code sample in this area" : `${n} code sample${n > 1 ? "s" : ""}`;
+    b.querySelector(".count").textContent = anywhere && n ? n : "";
+  });
+  const n = CODE_SAMPLES.filter(matches).length;
+  const status = $("#filter-status");
+  status.replaceChildren();
+  if (state.area !== "All" || state.skill) {
+    const what = [state.area !== "All" && state.area, state.skill].filter(Boolean).join(" + ");
+    const clear = el("button", "clear", "Clear filters ×");
+    clear.type = "button";
+    clear.addEventListener("click", () => { state.area = "All"; state.skill = null; update(); });
+    status.append(`${n} code sample${n === 1 ? "" : "s"} · ${what} `, clear);
+  }
+  renderProjects();
+  // shareable link, e.g. …/#code?skill=PyTorch&area=NLP
+  if (!fromHash) {
+    const q = new URLSearchParams();
+    if (state.area !== "All") q.set("area", state.area);
+    if (state.skill) q.set("skill", state.skill);
+    history.replaceState(null, "", q.size ? "#code?" + q : location.pathname + location.search + (location.hash.startsWith("#code") ? "#code" : location.hash));
+  }
+}
+function readHash() {
+  const m = location.hash.match(/^#code\?(.*)$/);
+  if (!m) return false;
+  const q = new URLSearchParams(m[1]);
+  state.area = areas.includes(q.get("area")) ? q.get("area") : "All";
+  state.skill = known.has(q.get("skill")) ? q.get("skill") : null;
+  return true;
+}
+const linked = readHash();
+update(true);
+if (linked) requestAnimationFrame(() => $("#code").scrollIntoView());
+addEventListener("hashchange", () => { if (readHash()) update(true); });
 
 /* ---------- Research: thesis figure (illustration) ----------
    speech -> hearing aid -> identified language, plus model size before/after */
