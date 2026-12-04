@@ -96,8 +96,8 @@ h3 { font-weight: 600; letter-spacing: -0.015em; line-height: 1.25; }
 .intro { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px 40px; flex-wrap: wrap; padding: 64px 0 8px; }
 .intro h1 { font-size: clamp(48px, 6vw, 80px); margin-bottom: 14px; }
 .intro-id { display: flex; align-items: center; gap: 20px 32px; flex-wrap: wrap; }
-.avatar { width: clamp(112px, 12vw, 160px); height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; flex: none;
-  border: 3px solid var(--panel); box-shadow: 0 0 0 1px var(--line2), 0 18px 40px -22px rgba(0, 0, 0, .55); }
+.avatar { width: clamp(84px, 8vw, 112px); height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; flex: none;
+  border: 2px solid var(--panel); box-shadow: 0 0 0 1px var(--line2), 0 14px 30px -20px rgba(0, 0, 0, .55); }
 .lead { font-size: 17px; color: var(--muted); max-width: 60ch; }
 #projects { padding-top: 56px; }
 main { padding-bottom: 120px; }
