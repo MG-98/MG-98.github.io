@@ -14,6 +14,11 @@
 //   repo (optional): GitHub repo under MG-98 -> "View code"
 //   link (optional): any other URL, e.g. slides or a detail page
 const CODE_SAMPLES = [
+  { title: "LLM quantization with AWQ", areas: ["Efficient ML", "NLP"], year: "2026", where: "MIT 6.5940 EfficientML.ai lab",
+    objective: "Quantize OPT-1.3B's weights to 3 bits (about 10× smaller) without losing quality, using activation-aware weight quantization (AWQ).",
+    result: "Perplexity 17.91 with AWQ, against 123.88 for plain 3-bit rounding (FP32: 14.47). Scaling the 1% most-activated channels works best at 2× (shown); those channels cause 9× their share of the quantization error.",
+    figure: { img: "assets/projects/llm-quantization-awq.png", fit: "contain" }, tags: ["AWQ", "Quantization", "LLMs", "PyTorch"], skills: ["Python", "PyTorch", "Quantization", "LLMs", "Matplotlib"],
+    repo: "efficientml-labs" },
   { title: "LLM serving with CI/CD and containers", areas: ["Engineering & MLOps"], where: "Personal project",
     objective: "Practise production ML engineering end to end: continuous integration, containerized training and LLM serving.",
     outcome: "A Dockerized /chat API serving smollm2:135m through Ollama and gunicorn; every change to the training code is linted and tested by GitHub Actions.",
@@ -96,7 +101,7 @@ const MORE_SAMPLES = [
 // A skill used by no code sample is shown greyed out (used in research or work, no public code).
 // group.filter = false: plain list, never a filter (e.g. spoken languages).
 const SKILL_GROUPS = [
-  { group: "Deep learning", skills: ["PyTorch", "TensorFlow / Keras", "CNNs", "RNNs / LSTMs", "Transformers (BERT)", "GANs", "Transfer learning", "SpeechBrain"] },
+  { group: "Deep learning", skills: ["PyTorch", "TensorFlow / Keras", "CNNs", "RNNs / LSTMs", "Transformers (BERT)", "GANs", "Transfer learning", "Quantization", "LLMs", "SpeechBrain"] },
   { group: "ML & data", skills: ["scikit-learn", "NumPy", "pandas", "Matplotlib", "NLTK", "OpenCV", "PySpark", "SQL"] },
   { group: "MLOps & cloud", skills: ["Docker", "GitHub Actions", "Kubernetes", "AWS", "Flask / REST APIs", "LLM serving", "ClearML", "Optuna", "Hydra"] },
   { group: "Programming & CS", skills: ["Python", "C / C++", "JavaScript", "MATLAB", "Testing", "Multiprocessing", "Cryptography", "Search & game AI", "Multi-agent systems", "Simulation"] },
